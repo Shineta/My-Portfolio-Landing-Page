@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML 101 — Project 1: Portfolio Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Syne+Mono&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #0b0c0f;
+      --surface:  #13151a;
+      --border:   #222530;
+      --text:     #d8dce8;
+      --muted:    #5a5f72;
+      --accent:   #5bf0a0;
+      --accent2:  #f05b8a;
+      --accent3:  #5bb4f0;
+      --gold:     #f0c35b;
+      --white:    #eef0f6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    * { position: relative; z-index: 1; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header-accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 48px 56px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .breadcrumb {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb .sep { color: var(--accent); }
+    .breadcrumb .current { color: var(--accent); }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    h1 .hi { color: var(--accent); }
+    h1 .p2 { color: var(--muted); font-weight: 400; font-size: 0.55em; display: block; margin-bottom: 6px; font-family: 'Syne Mono', monospace; letter-spacing: 0.1em; }
+
+    .header-desc {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 560px;
+      opacity: 0.85;
+    }
+
+    .stat-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stat-item { border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .stat-label {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .stat-value .green  { color: var(--accent); }
+    .stat-value .pink   { color: var(--accent2); }
+    .stat-value .blue   { color: var(--accent3); }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 48px;
+      list-style: none;
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    nav ul li a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 15px 20px;
+      transition: color 0.2s;
+      border-right: 1px solid var(--border);
+    }
+
+    nav ul li:first-child a { border-left: 1px solid var(--border); }
+    nav ul li a:hover { color: var(--accent); }
+
+    .nav-spacer { flex: 1; }
+    .nav-tag {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 48px 100px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    p { margin-bottom: 1em; }
+    p:last-child { margin-bottom: 0; }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mono-tag {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mono-tag::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    /* ── OVERVIEW GRID ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+      padding-top: 32px;
+    }
+
+    .what-box {
+      border: 1px solid var(--border);
+      padding: 32px;
+      background: var(--surface);
+    }
+
+    .what-box p { font-size: 1rem; color: var(--text); opacity: 0.9; }
+
+    .differs-box {
+      border: 1px solid var(--accent);
+      padding: 28px;
+      background: rgba(91,240,160,0.04);
+    }
+
+    .differs-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-family: 'Syne Mono', monospace;
+      margin-bottom: 16px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    .differs-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .differs-box ul li {
+      font-size: 0.9rem;
+      color: var(--text);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(91,240,160,0.1);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .differs-box ul li:last-child { border-bottom: none; }
+    .differs-box ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+    /* ── SCOPE STRIP ── */
+    .scope-strip {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .scope-chip {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .scope-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .scope-chip.on { border-color: var(--accent); color: var(--accent); }
+    .scope-chip.on .dot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+    .scope-chip.off { border-color: var(--accent2); color: var(--accent2); }
+    .scope-chip.off .dot { background: var(--accent2); }
+
+    /* ── REQUIREMENTS ── */
+    .req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .req-row {
+      display: grid;
+      grid-template-columns: 56px 200px 1fr 100px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .req-row:last-child { border-bottom: none; }
+    .req-row:hover { background: var(--surface); }
+
+    .req-row.header-row {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .req-row.header-row .req-cell {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 16px;
+    }
+
+    .req-cell {
+      padding: 18px 16px;
+      border-right: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .req-cell:last-child { border-right: none; }
+
+    .req-num {
+      font-family: 'Syne Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .req-section {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .req-skill {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .req-details { font-size: 0.85rem; color: var(--text); opacity: 0.8; line-height: 1.5; }
+    .req-details strong { color: var(--white); font-family: 'Syne Mono', monospace; font-size: 0.8em; font-weight: 400; }
+
+    .pts-badge {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .pts-badge small {
+      font-size: 0.6rem;
+      font-family: 'Syne Mono', monospace;
+      color: var(--muted);
+      display: block;
+      letter-spacing: 0.1em;
+    }
+
+    .pts-badge.bonus { color: var(--accent3); }
+
+    /* ── DEADLINE BLOCK ── */
+    .deadline-block {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    .dl-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .dl-cell:last-child { border-right: none; }
+
+    .dl-label {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .dl-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+
+    .dl-value .green { color: var(--accent); }
+    .dl-value .pink { color: var(--accent2); }
+
+    .dl-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── 2-DAY PLAN ── */
+    .two-day {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .day-card {
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .day-header {
+      padding: 20px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .day-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .day-card:last-child .day-num { color: var(--accent2); }
+
+    .day-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .day-subtitle {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    .day-body { padding: 24px; }
+
+    .day-task {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .day-task:last-child { border-bottom: none; }
+
+    .task-time {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+      min-width: 60px;
+    }
+
+    .day-card:last-child .task-time { color: var(--accent2); }
+    .task-desc { color: var(--text); line-height: 1.5; }
+    .task-desc span { color: var(--white); font-weight: 500; }
+
+    /* ── STRUCTURE DIAGRAM ── */
+    .structure-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .file-tree {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 2;
+    }
+
+    .file-tree .dir  { color: var(--accent3); }
+    .file-tree .file { color: var(--accent); }
+    .file-tree .note { color: var(--muted); font-size: 0.7rem; }
+    .file-tree .key  { color: var(--accent2); }
+
+    .page-sections h3 { font-size: 0.95rem; margin-bottom: 14px; }
+    .page-sections ol { padding-left: 20px; }
+    .page-sections ol li {
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 4px 0;
+      opacity: 0.85;
+    }
+
+    .page-sections ol li strong { color: var(--accent); font-family: 'Syne Mono', monospace; font-size: 0.85em; font-weight: 400; }
+
+    /* ── CONNECT BOX ── */
+    .connect-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .connect-card {
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .connect-card.active {
+      border-color: var(--accent3);
+      background: rgba(91,180,240,0.04);
+    }
+
+    .connect-card .icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .connect-card h3 { font-size: 0.95rem; margin-bottom: 8px; }
+    .connect-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin: 0; }
+    .connect-card p strong { color: var(--text); }
+
+    /* ── TIPS ── */
+    .tips-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .tip-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .tip-number {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tip-card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 12px; }
+    .tip-card ul { list-style: none; padding: 0; }
+    .tip-card ul li {
+      font-size: 0.85rem;
+      color: var(--text);
+      opacity: 0.8;
+      padding: 5px 0 5px 14px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tip-card ul li:last-child { border-bottom: none; }
+    .tip-card ul li::before { content: '>'; position: absolute; left: 0; color: var(--accent); font-family: 'Syne Mono', monospace; }
+
+    /* ── RUBRIC ── */
+    .rubric-grid {
+      margin-top: 32px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .rubric-head {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr 1fr 80px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .rubric-head .rh {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .rubric-head .rh:last-child { border-right: none; }
+    .rubric-head .rh.col-full { color: var(--accent); }
+    .rubric-head .rh.col-part { color: var(--gold); }
+    .rubric-head .rh.col-min  { color: var(--accent2); }
+
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr 1fr 80px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .rubric-row:last-child { border-bottom: none; }
+    .rubric-row:hover { background: rgba(255,255,255,0.02); }
+
+    .rubric-row .rc {
+      padding: 16px;
+      border-right: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      opacity: 0.85;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .rubric-row .rc:first-child {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.85rem;
+      opacity: 1;
+    }
+
+    .rubric-row .rc:last-child {
+      border-right: none;
+      font-family: 'Syne Mono', monospace;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 32px;
+      overflow: hidden;
+    }
+
+    .code-bar {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    .code-dots { display: flex; gap: 6px; }
+    .cd { width: 11px; height: 11px; border-radius: 50%; }
+    .cd.r { background: #ff5f56; }
+    .cd.y { background: #ffbd2e; }
+    .cd.g { background: #27c93f; }
+
+    .code-filename {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    pre {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      padding: 28px;
+      overflow-x: auto;
+      line-height: 1.9;
+    }
+
+    .ct { color: #f9a03f; }
+    .ca { color: #79b8ff; }
+    .cv { color: #9ecbff; }
+    .cc { color: #4a8c3f; font-style: italic; }
+    .cx { color: rgba(216,220,232,0.75); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 48px;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'Syne Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer strong { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade { animation: fadeIn 0.6s ease both; }
+    .fade:nth-child(2) { animation-delay: 0.1s; }
+    .fade:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 8px rgba(91,240,160,0.4); }
+      50%       { text-shadow: 0 0 20px rgba(91,240,160,0.8); }
+    }
+
+    .glow { animation: glow 3s ease infinite; }
+
+    @media (max-width: 900px) {
+      .header-inner, .overview-grid, .two-day, .connect-box { grid-template-columns: 1fr; }
+      .deadline-block { grid-template-columns: 1fr 1fr; }
+      .tips-row { grid-template-columns: 1fr; }
+      .req-row { grid-template-columns: 40px 1fr 1fr 70px; }
+      .rubric-head, .rubric-row { grid-template-columns: 1fr; }
+      .rubric-head .rh, .rubric-row .rc { border-right: none; }
+      main { padding: 0 24px 80px; }
+      .header-inner { padding: 40px 24px; }
+      nav ul { padding: 0 16px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───────── HEADER ───────── -->
+<header>
+  <div class="header-accent-bar"></div>
+  <div class="header-inner">
+    <div class="fade">
+      <div class="breadcrumb">
+        HTML 101 <span class="sep">/</span>
+        Unit 1 <span class="sep">/</span>
+        <span class="current">Project 1</span>
+      </div>
+      <h1>
+        <span class="p2">Project 01</span>
+        My <span class="hi glow">Portfolio</span><br>Landing Page
+      </h1>
+      <p class="header-desc">
+        Build your very first real webpage — a personal homepage that introduces who you are and shows off everything you've learned in HTML so far.
+      </p>
+    </div>
+    <div class="stat-panel fade">
+      <div class="stat-item">
+        <div class="stat-label">Due Date</div>
+        <div class="stat-value"><span class="green">End of Week 4</span></div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Friday, last class period</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Time to Complete</div>
+        <div class="stat-value"><span class="pink">2 Class Days</span></div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Days 4 & 5 of Week 4</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Total Points</div>
+        <div class="stat-value">100 pts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Type</div>
+        <div class="stat-value" style="font-size:0.95rem;"><span class="blue">Individual</span> · 1 HTML file</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ───────── NAV ───────── -->
+<nav>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#structure">Structure</a></li>
+    <li><a href="#twoday">2-Day Plan</a></li>
+    <li><a href="#starter">Starter Code</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#rubric">Rubric</a></li>
+    <span class="nav-spacer"></span>
+    <span class="nav-tag">PROJECT 01</span>
+  </ul>
+</nav>
+
+<!-- ───────── MAIN ───────── -->
+<main>
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="mono-tag">The Mission</div>
+    <h2>What Is This Project?</h2>
+
+    <div class="overview-grid">
+      <div class="what-box">
+        <p>
+          This is your <strong>first real HTML project</strong>. You're going to build a personal homepage from scratch using nothing but a text editor and what you've learned in class so far.
+        </p>
+        <p>
+          Your portfolio landing page is a single <code>index.html</code> file that acts as your homepage on the web. It has your name, a short bio, photos, lists of your interests and skills, a table, and links to things you care about.
+        </p>
+        <p>
+          The catch? <strong>You only have two class days to finish it.</strong> That means no procrastinating — you need to write real content and real code from the moment class starts on Day 1.
+        </p>
+        <div class="scope-strip">
+          <span class="scope-chip on"><span class="dot"></span> HTML Structure</span>
+          <span class="scope-chip on"><span class="dot"></span> Text Formatting</span>
+          <span class="scope-chip on"><span class="dot"></span> Links</span>
+          <span class="scope-chip on"><span class="dot"></span> Images</span>
+          <span class="scope-chip on"><span class="dot"></span> Lists</span>
+          <span class="scope-chip on"><span class="dot"></span> Tables</span>
+        </div>
+      </div>
+
+      <div class="differs-box">
+        <h3>// What makes this project special</h3>
+        <ul>
+          <li>The topic is <em>you</em> — all content must be real and personal, no filler text</li>
+          <li>Every HTML skill from Unit 1 is used in a single file</li>
+          <li>Short timeline — planning and focus matter as much as coding</li>
+          <li>A profile photo (or drawn avatar) replaces a hero image</li>
+          <li>Graded on voice &amp; authenticity, not just technical correctness</li>
+          <li>You'll build on this page throughout the course</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="section" id="requirements">
+    <div class="mono-tag">What You Must Build</div>
+    <h2>Project Requirements</h2>
+    <p>Your page must include all of the following. Each row shows what section of your page satisfies which HTML skill from class.</p>
+
+    <div class="req-list">
+      <div class="req-row header-row">
+        <div class="req-cell">#</div>
+        <div class="req-cell">Section / Skill</div>
+        <div class="req-cell">What to Include</div>
+        <div class="req-cell">Points</div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">01</span></div>
+        <div class="req-cell">
+          <span class="req-section">Page Header</span>
+          <span class="req-skill">Structure + Text</span>
+        </div>
+        <div class="req-cell req-details">
+          Your <strong>&lt;h1&gt;</strong> is your name. Add a short tagline in an <strong>&lt;h2&gt;</strong> below it (e.g., "Aspiring Web Developer · Grade 9"). Include a profile photo using <strong>&lt;img&gt;</strong> with a descriptive alt attribute and width set.
+        </div>
+        <div class="req-cell"><span class="pts-badge">20<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">02</span></div>
+        <div class="req-cell">
+          <span class="req-section">About Me</span>
+          <span class="req-skill">Text Formatting</span>
+        </div>
+        <div class="req-cell req-details">
+          At least <strong>2 paragraphs</strong> about yourself — who you are, where you're from, what you care about. Use <strong>&lt;strong&gt;</strong> for emphasis and <strong>&lt;em&gt;</strong> for italics. Include at least one <strong>&lt;blockquote&gt;</strong> with a quote that represents you (song lyric, motto, or quote you love).
+        </div>
+        <div class="req-cell"><span class="pts-badge">20<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">03</span></div>
+        <div class="req-cell">
+          <span class="req-section">Navigation</span>
+          <span class="req-skill">Links (Internal)</span>
+        </div>
+        <div class="req-cell req-details">
+          A <strong>&lt;nav&gt;</strong> with at least <strong>3 internal links</strong> using <strong>#id</strong> format that jump to sections on your page. Each link must use descriptive text. At least one external link (in a relevant section) that opens in a new tab.
+        </div>
+        <div class="req-cell"><span class="pts-badge">15<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">04</span></div>
+        <div class="req-cell">
+          <span class="req-section">Images</span>
+          <span class="req-skill">Images</span>
+        </div>
+        <div class="req-cell req-details">
+          At least <strong>2 images</strong> on the page, both loaded from <strong>online image URLs</strong> (no local files). Upload your images to a hosting site and paste the direct link into your <strong>src</strong> attribute. Every image needs a descriptive <strong>alt</strong> attribute and a <strong>width</strong> set. At least one image must be wrapped in an <strong>&lt;a&gt;</strong> link tag that goes somewhere relevant.
+        </div>
+        <div class="req-cell"><span class="pts-badge">15<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">05</span></div>
+        <div class="req-cell">
+          <span class="req-section">Interests / Skills</span>
+          <span class="req-skill">Lists (Both Types)</span>
+        </div>
+        <div class="req-cell req-details">
+          One <strong>&lt;ul&gt;</strong> unordered list of your <em>hobbies or interests</em> (4+ items). One <strong>&lt;ol&gt;</strong> ordered list of your <em>top skills or favorite things</em>, ranked from 1 (top) downward (4+ items). All items must be real — no placeholders.
+        </div>
+        <div class="req-cell"><span class="pts-badge">15<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">06</span></div>
+        <div class="req-cell">
+          <span class="req-section">Goals Table</span>
+          <span class="req-skill">Tables</span>
+        </div>
+        <div class="req-cell req-details">
+          A table (3 columns, 4+ rows) showing your <em>goals, timeline, and status</em> — or another creative use like courses you're taking, skills you want to learn, or places you want to visit. Must include <strong>&lt;thead&gt;</strong>, <strong>&lt;tbody&gt;</strong>, <strong>&lt;th&gt;</strong> headers, and a <strong>&lt;caption&gt;</strong>.
+        </div>
+        <div class="req-cell"><span class="pts-badge">15<small>pts</small></span></div>
+      </div>
+
+      <div class="req-row">
+        <div class="req-cell"><span class="req-num">★</span></div>
+        <div class="req-cell">
+          <span class="req-section">CSS Styling</span>
+          <span class="req-skill">Bonus</span>
+        </div>
+        <div class="req-cell req-details">
+          Add a <strong>&lt;style&gt;</strong> block in your <strong>&lt;head&gt;</strong> that gives your page a custom look — background color, font, heading color, link styles, and/or table borders. The style should feel intentional and consistent across the whole page.
+          <br><br>
+          <span style="color:var(--accent3);">📝 <strong>Note:</strong> This project does not require CSS — it is graded on HTML only. However, if you have already started learning CSS, you are absolutely encouraged to add styling to your page. Use what you know and make it your own!</span>
+        </div>
+        <div class="req-cell"><span class="pts-badge bonus">+10<small>bonus</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section class="section" id="structure">
+    <div class="mono-tag">How to Organize Your Files</div>
+    <h2>Folder Structure &amp; Using Online Images</h2>
+    <p>Your project is just one file — no images folder needed. You'll upload all your images to a free hosting site and paste the URL directly into your <code>src</code> attribute.</p>
+
+    <div class="structure-box">
+      <div>
+        <h3 style="font-family:'Syne Mono',monospace; font-size:0.8rem; letter-spacing:0.1em; color:var(--muted); font-weight:400; margin-bottom:16px;">YOUR FILE STRUCTURE</h3>
+        <div class="file-tree">
+          <div><span class="key">portfolio/</span> <span class="note">← your project folder</span></div>
+          <div>&nbsp;&nbsp;<span class="key">index.html</span> <span class="note">← your page (that's it!)</span></div>
+        </div>
+        <div style="margin-top:20px; padding:16px; border:1px solid rgba(91,240,160,0.2); background:rgba(91,240,160,0.04);">
+          <div style="font-family:'Syne Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--accent); margin-bottom:10px;">HOW ONLINE IMAGES WORK</div>
+          <div class="file-tree" style="font-size:0.78rem;">
+            <div><span style="color:var(--muted);">Instead of:</span></div>
+            <div>&nbsp;&nbsp;<span style="color:var(--accent2);">src="images/profile.jpg"</span> <span class="note">✗ local file</span></div>
+            <div style="margin-top:8px;"><span style="color:var(--muted);">You write:</span></div>
+            <div>&nbsp;&nbsp;<span class="file">src="https://i.imgur.com/abc123.jpg"</span> <span class="note">✓ URL</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="page-sections">
+        <h3 style="font-family:'Syne Mono',monospace; font-size:0.8rem; letter-spacing:0.1em; color:var(--muted); font-weight:400; margin-bottom:16px;">REQUIRED PAGE SECTIONS (in order)</h3>
+        <ol>
+          <li><strong>&lt;nav&gt;</strong> — Navigation with internal links</li>
+          <li><strong>&lt;header&gt;</strong> — Your name, tagline, profile photo</li>
+          <li><strong>#about</strong> — About Me (paragraphs + blockquote)</li>
+          <li><strong>#interests</strong> — Unordered list of hobbies</li>
+          <li><strong>#skills</strong> — Ordered list of top skills/favorites</li>
+          <li><strong>#goals</strong> — Your goals table</li>
+          <li><strong>&lt;footer&gt;</strong> — Your name, class, contact link</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Image hosting sites -->
+    <div style="margin-top:24px;">
+      <h3 style="margin-bottom:16px;">Free Image Hosting Sites</h3>
+      <div class="connect-box">
+
+        <div class="connect-card active">
+          <span class="icon">📤</span>
+          <h3 style="color:var(--accent3);">Recommended: Imgur</h3>
+          <p>
+            <strong><a href="https://imgur.com/upload" target="_blank" style="color:var(--accent);">imgur.com/upload</a></strong><br><br>
+            1. Click <em>New Post</em> → drag your photo in<br>
+            2. Once uploaded, right-click the image<br>
+            3. Select <em>Copy image address</em><br>
+            4. Paste that URL into your <code>src=""</code><br><br>
+            <strong>No account required.</strong> Works instantly.
+          </p>
+        </div>
+
+        <div class="connect-card">
+          <span class="icon">🖼️</span>
+          <h3>Also Works: PostImages</h3>
+          <p>
+            <strong><a href="https://postimages.org" target="_blank" style="color:var(--accent);">postimages.org</a></strong><br><br>
+            1. Click <em>Choose images</em> → select your file<br>
+            2. After uploading, look for <em>Direct link</em><br>
+            3. Copy that URL<br>
+            4. Paste it into your <code>src=""</code><br><br>
+            <strong>No account required.</strong> Direct links never expire.
+          </p>
+        </div>
+
+        <div class="connect-card">
+          <span class="icon">☁️</span>
+          <h3>Also Works: Google Photos</h3>
+          <p>
+            <strong><a href="https://photos.google.com" target="_blank" style="color:var(--accent);">photos.google.com</a></strong><br><br>
+            1. Upload your photo → open it<br>
+            2. Click the <em>Share</em> icon → <em>Create link</em><br>
+            3. Copy the link<br>
+            4. Paste it into your <code>src=""</code><br><br>
+            <strong>Requires a Google account</strong> (you likely already have one).
+          </p>
+        </div>
+
+        <div class="connect-card">
+          <span class="icon">🔗</span>
+          <h3>External Links Reminder</h3>
+          <p>
+            When linking to any outside website, always add <code>target="_blank"</code> so it opens in a new tab:<br><br>
+            <code style="color:var(--accent); font-family:'Syne Mono',monospace; font-size:0.78em;">&lt;a href="https://..." target="_blank"&gt;</code><br><br>
+            <strong>Link text matters:</strong> write what the link actually goes to — never just "click here."
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-DAY PLAN -->
+  <section class="section" id="twoday">
+    <div class="mono-tag">Your Schedule</div>
+    <h2>The 2-Day Game Plan</h2>
+    <p>You have two class periods. Here's exactly what to work on each day. Stick to this or you will run out of time.</p>
+
+    <div class="deadline-block">
+      <div class="dl-cell">
+        <div class="dl-label">Day 1 Starts</div>
+        <div class="dl-value"><span class="green">Week 4, Day 4</span></div>
+        <div class="dl-sub">First class period</div>
+      </div>
+      <div class="dl-cell">
+        <div class="dl-label">Day 2 Ends</div>
+        <div class="dl-value"><span class="pink">Week 4, Day 5</span></div>
+        <div class="dl-sub">End of class — submit</div>
+      </div>
+      <div class="dl-cell">
+        <div class="dl-label">Total Work Time</div>
+        <div class="dl-value">~4 hours</div>
+        <div class="dl-sub">2 × 2-hour classes</div>
+      </div>
+      <div class="dl-cell">
+        <div class="dl-label">Submission</div>
+        <div class="dl-value">Zip &amp; Upload</div>
+        <div class="dl-sub">Class portal, end of Day 5</div>
+      </div>
+    </div>
+
+    <div class="two-day">
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-num">01</div>
+          <div>
+            <div class="day-title">Build the Foundation</div>
+            <div class="day-subtitle">Structure + Content + Lists + Images</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-task">
+            <span class="task-time">0–15 min</span>
+            <span class="task-desc"><span>Set up your folder</span> — create <code>portfolio/</code>, copy the starter template into it, create your <code>images/</code> subfolder</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">15–30 min</span>
+            <span class="task-desc"><span>Add your profile photo</span> — upload it to <a href="https://imgur.com/upload" target="_blank">Imgur</a> or <a href="https://postimages.org" target="_blank">PostImages</a>, copy the direct URL, paste it into <code>&lt;img src="..."&gt;</code> with alt text and width, write your name in <code>&lt;h1&gt;</code> and tagline in <code>&lt;h2&gt;</code></span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">30–60 min</span>
+            <span class="task-desc"><span>Write your About Me</span> — 2 real paragraphs with <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> used purposefully, then add your blockquote with a quote you actually like and its source</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">60–90 min</span>
+            <span class="task-desc"><span>Build both lists</span> — unordered hobbies list (4+ real items) and ordered top-skills or favorites list (4+ real items, ranked)</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">90–105 min</span>
+            <span class="task-desc"><span>Add your second image</span> — upload a second photo to Imgur or PostImages, copy the direct URL, add it with alt text and width, then wrap it in an <code>&lt;a&gt;</code> link with <code>target="_blank"</code></span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">105–120 min</span>
+            <span class="task-desc"><span>Save and preview</span> — open in the browser, check every image loads, fix any broken tags before Day 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-num">02</div>
+          <div>
+            <div class="day-title">Finish &amp; Polish</div>
+            <div class="day-subtitle">Table + Nav + CSS Bonus + Submit</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-task">
+            <span class="task-time">0–30 min</span>
+            <span class="task-desc"><span>Build the goals table</span> — 3 columns, 4+ rows of real content, with <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code> header cells, and a <code>&lt;caption&gt;</code></span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">30–50 min</span>
+            <span class="task-desc"><span>Build your nav</span> — add <code>&lt;nav&gt;</code> with 3+ internal <code>#id</code> links pointing to real sections, add a second external link somewhere in the page body</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">50–60 min</span>
+            <span class="task-desc"><span>Mid-day check</span> — open in the browser, click every link, confirm all images display, fix anything broken</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">60–100 min</span>
+            <span class="task-desc"><span>Bonus CSS</span> — if you have started learning CSS, add a <code>&lt;style&gt;</code> block inside your <code>&lt;head&gt;</code> and style your page. Not sure where to start? Try background color, heading color, and font first.</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">100–115 min</span>
+            <span class="task-desc"><span>Validate</span> — paste your code into <a href="https://validator.w3.org/#validate_by_input" target="_blank">validator.w3.org</a>, fix any red errors it flags</span>
+          </div>
+          <div class="day-task">
+            <span class="task-time">115–120 min</span>
+            <span class="task-desc"><span>Submit</span> — upload your <code>index.html</code> file directly to the assignment in Google Classroom. No zip needed — your images are already online.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STARTER CODE -->
+  <section class="section" id="starter">
+    <div class="mono-tag">Get Started</div>
+    <h2>Your Starting Point</h2>
+    <p>Download <code>starter-template.html</code>, rename it <code>index.html</code>, and build your page from scratch inside it. The template gives you a valid HTML shell — everything else is up to you. Use the requirements list above and the example page as your guide.</p>
+
+    <div class="code-wrap">
+      <div class="code-bar">
+        <div class="code-dots">
+          <div class="cd r"></div>
+          <div class="cd y"></div>
+          <div class="cd g"></div>
+        </div>
+        <span class="code-filename">index.html — what you're starting with</span>
+      </div>
+      <pre>
+<span class="ct">&lt;!DOCTYPE html&gt;</span>
+<span class="cc">&lt;!--
+  MY PORTFOLIO — HTML 101, Project 1
+  Name: 
+  Date: 
+--&gt;</span>
+<span class="ct">&lt;html</span> <span class="ca">lang</span>=<span class="cv">"en"</span><span class="ct">&gt;</span>
+<span class="ct">&lt;head&gt;</span>
+  <span class="ct">&lt;meta</span> <span class="ca">charset</span>=<span class="cv">"UTF-8"</span><span class="ct">&gt;</span>
+  <span class="ct">&lt;meta</span> <span class="ca">name</span>=<span class="cv">"viewport"</span> <span class="ca">content</span>=<span class="cv">"width=device-width, initial-scale=1.0"</span><span class="ct">&gt;</span>
+  <span class="ct">&lt;title&gt;</span><span class="cx">My Portfolio</span><span class="ct">&lt;/title&gt;</span>
+<span class="ct">&lt;/head&gt;</span>
+<span class="ct">&lt;body&gt;</span>
+
+  <span class="cc">&lt;!-- Build your page here --&gt;</span>
+
+<span class="ct">&lt;/body&gt;</span>
+<span class="ct">&lt;/html&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="section" id="tips">
+    <div class="mono-tag">Stay on Track</div>
+    <h2>Tips for 2-Day Projects</h2>
+
+    <div class="tips-row">
+      <div class="tip-card">
+        <div class="tip-number">01 / SPEED</div>
+        <h3>Write First, Perfect Later</h3>
+        <ul>
+          <li>Don't stare at the screen — just type something real</li>
+          <li>Placeholder content ("Lorem ipsum") wastes time — write your actual bio</li>
+          <li>Get all 6 requirements done before touching CSS</li>
+          <li>If you're stuck on wording, move on and come back</li>
+          <li>Save your file every 5 minutes (Ctrl/Cmd + S)</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-number">02 / IMAGES</div>
+        <h3>Getting Images Right</h3>
+        <ul>
+          <li>Use Imgur or PostImages — no account needed, uploads are instant</li>
+          <li>After uploading, <strong>right-click the image → Copy image address</strong> to get the direct URL</li>
+          <li>The URL must end in an image extension: <code>.jpg</code>, <code>.png</code>, or <code>.gif</code></li>
+          <li>If your image shows as broken, paste the URL into a new browser tab — does it load?</li>
+          <li>Don't use Google Images URLs — they break. Upload the file yourself</li>
+        </ul>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-number">03 / SUBMIT RIGHT</div>
+        <h3>Before You Upload</h3>
+        <ul>
+          <li>Open your file in a browser and click every link — do they all work?</li>
+          <li>Check that both images actually display (not broken icons)</li>
+          <li>Run through the requirements list one final time</li>
+          <li>Validate at <a href="https://validator.w3.org/#validate_by_input" target="_blank">validator.w3.org</a> and fix red errors</li>
+          <li>Submit just your <code>index.html</code> file — no folder or zip needed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUBRIC -->
+  <section class="section" id="rubric">
+    <div class="mono-tag">Grading</div>
+    <h2>Scoring Rubric</h2>
+    <p>Each requirement is graded on completion and quality. Points are not split — you either meet the requirement fully, partially, or not at all.</p>
+
+    <div class="rubric-grid">
+      <div class="rubric-head">
+        <div class="rh">Requirement</div>
+        <div class="rh col-full">Full Credit</div>
+        <div class="rh col-part">Partial Credit</div>
+        <div class="rh col-min">Minimal / Missing</div>
+        <div class="rh">Max Pts</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">Page Header<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Structure + Photo</small></div>
+        <div class="rc">Name in h1, tagline in h2, photo with meaningful alt and width set, looks like a real header</div>
+        <div class="rc">Name/photo present but missing alt text, width, or tagline is blank/default</div>
+        <div class="rc">No photo, h1 is a placeholder, or structure is missing entirely</div>
+        <div class="rc">20</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">About Me<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Text Formatting</small></div>
+        <div class="rc">2+ real paragraphs, strong/em used purposefully, blockquote contains a meaningful real quote</div>
+        <div class="rc">Only 1 paragraph, or strong/em missing, or blockquote is a placeholder</div>
+        <div class="rc">No paragraphs or blockquote; content is placeholder text</div>
+        <div class="rc">20</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">Navigation<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Links (Internal)</small></div>
+        <div class="rc">Nav with 3+ working internal links, plus 1 external link in the page body with target="_blank"</div>
+        <div class="rc">Nav exists but fewer than 3 links, or internal links don't point to real IDs</div>
+        <div class="rc">No nav, or all links are broken / use "#" as placeholder</div>
+        <div class="rc">15</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">Images<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Images</small></div>
+        <div class="rc">2+ images loaded from valid online URLs, all with meaningful alt text, width set, at least one wrapped in a working link</div>
+        <div class="rc">2 images present but alt text missing or generic; linked image missing; or one image URL is broken</div>
+        <div class="rc">Only 1 image, all images are broken/not loading, or local file paths used instead of URLs</div>
+        <div class="rc">15</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">Interests / Skills<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Lists (Both Types)</small></div>
+        <div class="rc">Both ul and ol present, 4+ real items each, content is authentic and not placeholder</div>
+        <div class="rc">Both list types present but fewer than 4 items, or one list type missing</div>
+        <div class="rc">Only one list type, or all items are "Item 1", "Item 2" etc.</div>
+        <div class="rc">15</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rc">Goals Table<br><small style="color:var(--muted);font-size:0.75rem;font-family:'Syne Mono',monospace;">Tables</small></div>
+        <div class="rc">3 cols, 4+ rows, thead/tbody/th/caption all present, real content that relates to student's life</div>
+        <div class="rc">Table present but missing thead, caption, or th elements; or fewer than 4 rows</div>
+        <div class="rc">No table, or table is broken/has only placeholder data</div>
+        <div class="rc">15</div>
+      </div>
+
+    </div>
+
+    <p style="margin-top:24px; color:var(--muted); font-size:0.85rem; font-family:'Syne Mono',monospace; letter-spacing:0.05em;">
+      // BONUS: CSS &lt;style&gt; block with intentional, consistent visual design → +10 pts &nbsp;·&nbsp; Max possible: 110/100
+    </p>
+  </section>
+
+</main>
+
+<!-- ───────── FOOTER ───────── -->
+<footer>
+  <p>HTML 101 &nbsp;·&nbsp; <strong>Project 1: Portfolio Landing Page</strong> &nbsp;·&nbsp; Questions? Post in the class forum or email your instructor.</p>
+</footer>
+
+</body>
+</html>
